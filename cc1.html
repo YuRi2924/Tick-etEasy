@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tick-Et Easy | Book Your Trip</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body, html {
+      min-height: 100vh;
+      background: #f9f9f9;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      color: #222;
+      text-decoration: none;
+      font-weight: 400;
+      user-select: none;
+    }
+    a:hover, a:focus {
+      color: #00796b; /* darker teal */
+      outline: none;
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      font-weight: 400;
+      font-size: 1.1rem;
+    }
+
+    /* Main container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 40px auto 60px auto;
+      padding: 0 20px;
+      min-height: calc(100vh - 132px);
+    }
+    h1, h2 {
+      font-weight: 500;
+      color: #004d40; /* dark greenish-blue */
+      user-select: none;
+    }
+    h1 {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    p {
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      color: #444;
+      text-align: center;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* Transport Buttons */
+    .transport-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .transport-buttons button {
+      background: transparent;
+      border: 2px solid #009688; /* teal */
+      color: #009688;
+      padding: 14px 36px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      min-width: 110px;
+      justify-content: center;
+    }
+    .transport-buttons button:hover,
+    .transport-buttons button:focus {
+      background-color: #009688;
+      color: white;
+      outline: none;
+    }
+
+    /* Sales bar full width */
+    .sales-fullwidth-wrapper {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      background: #e0f2f1; /* lighter teal */
+      padding: 30px 20px;
+      box-sizing: border-box;
+      border-top: 1px solid #80cbc4;
+      border-bottom: 1px solid #80cbc4;
+      user-select: none;
+      margin-bottom: 50px;
+    }
+    .sales-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .sales-section h2 {
+      font-weight: 500;
+      color: #004d40;
+      margin-bottom: 20px;
+    }
+    .sales-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .sales-buttons button {
+      background: #b2dfdb;
+      border: 1.5px solid #009688;
+      color: #009688;
+      padding: 12px 26px;
+      font-weight: 400;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      position: relative;
+    }
+    .sales-buttons button:hover,
+    .sales-buttons button:focus {
+      background-color: #009688;
+      color: white;
+      outline: none;
+    }
+    .sale-details {
+      max-width: 1200px;
+      margin: 15px auto 30px auto;
+      background: #e0f7f4;
+      border: 1.5px solid #009688;
+      padding: 20px 24px;
+      border-radius: 8px;
+      color: #004d40;
+      font-size: 1rem;
+      display: none;
+      user-select: text;
+      text-align: left;
+      transition: max-height 0.3s ease;
+    }
+
+    /* About Us */
+    #about {
+      max-width: 800px;
+      margin: 0 auto 80px auto;
+      padding: 0 20px;
+      user-select: none;
+    }
+    #about h2 {
+      color: #004d40;
+      margin-bottom: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+    #about p {
+      color: #444;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      text-align: center;
+      font-weight: 400;
+    }
+
+    /* Booking Section */
+    #bookingSection {
+      max-width: 750px;
+      margin: 40px auto 60px auto;
+      background: white;
+      padding: 40px 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      color: #222;
+      text-align: left;
+      display: none;
+      user-select: none;
+    }
+    #bookingSection h2 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: #009688;
+      text-align: center;
+      font-weight: 500;
+    }
+    form > div {
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: block;
+      color: #333;
+      font-size: 1.05rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-weight: 400;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #009688;
+      box-shadow: 0 0 5px #009688aa;
+    }
+    .submit-button {
+      width: 100%;
+      background-color: #009688;
+      color: white;
+      padding: 14px 0;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      user-select: none;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .submit-button:hover,
+    .submit-button:focus {
+      background-color: #00796b;
+      outline: none;
+    }
+    .back-button {
+      margin-top: 15px;
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid #009688;
+      color: #009688;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s, color 0.3s;
+      font-size: 1.05rem;
+    }
+    .back-button:hover,
+    .back-button:focus {
+      background-color: #009688;
+      color: white;
+      outline: none;
+    }
+    /* Inline flex for two-column rows */
+    .row-two-columns {
+      display: flex;
+      gap: 15px;
+    }
+    .row-two-columns > div {
+      flex: 1;
+    }
+
+    /* Contact Section */
+    #contactSection {
+      max-width: 600px;
+      margin: 40px auto 60px auto;
+      background: white;
+      padding: 40px 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      color: #222;
+      display: none;
+      user-select: none;
+      position: relative;
+    }
+    #contactSection h2 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: #009688;
+      text-align: center;
+      font-weight: 500;
+    }
+    #contactSection label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: block;
+      color: #333;
+      font-size: 1.05rem;
+    }
+    #contactSection input, #contactSection textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-weight: 400;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    #contactSection input:focus, #contactSection textarea:focus {
+      outline: none;
+      border-color: #009688;
+      box-shadow: 0 0 5px #009688aa;
+    }
+    #contactSection button[type="submit"] {
+      width: 100%;
+      background-color: #009688;
+      color: white;
+      padding: 14px 0;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      user-select: none;
+      font-size: 1.2rem;
+    }
+    #contactSection button[type="submit"]:hover,
+    #contactSection button[type="submit"]:focus {
+      background-color: #00796b;
+      outline: none;
+    }
+    #contactSection .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #009688;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    #contactSection .close-btn:hover,
+    #contactSection .close-btn:focus {
+      color: #00796b;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #e0f2f1;
+      color: #004d40;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      user-select: none;
+      border-top: 1px solid #80cbc4;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        gap: 25px;
+        font-size: 1rem;
+      }
+      main {
+        margin: 20px 15px 40px 15px;
+        min-height: auto;
+      }
+      .transport-buttons {
+        gap: 15px;
+      }
+      .sales-buttons {
+        flex-direction: column;
+        gap: 12px;
+      }
+      #bookingSection,
+      #contactSection {
+        max-width: 90vw;
+        padding: 30px 20px;
+      }
+      .row-two-columns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav role="navigation" aria-label="Primary navigation">
+    <a href="#" id="homeLink">Home</a>
+    <a href="#about" id="aboutLink">About Us</a>
+    <a href="#" id="contactLink">Contact Us</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME PAGE CONTENT -->
+  <section id="homeSection" tabindex="-1">
+    <h1>Tick-Et Easy</h1>
+    <p>Choose your adventure — by Bus, Yacht, or Plane! Tick-Et Easy makes booking your trip easy and hassle-free.</p>
+
+    <div class="transport-buttons" role="list">
+      <button aria-label="Bus" data-type="Bus">🚌 Bus</button>
+      <button aria-label="Yacht" data-type="Yacht">🛥️ Yacht</button>
+      <button aria-label="Plane" data-type="Plane">✈️ Plane</button>
+    </div>
+
+    <div class="sales-fullwidth-wrapper" aria-label="Sales and promotions">
+      <div class="sales-section">
+        <h2>Sales & Promotions</h2>
+        <div class="sales-buttons">
+          <button aria-expanded="false" aria-controls="sale1" type="button">🚌 20% Off Bus Tickets</button>
+          <button aria-expanded="false" aria-controls="sale2" type="button">🛥️ 15% Off Yacht Tours</button>
+          <button aria-expanded="false" aria-controls="sale3" type="button">✈️ Up to 30% Off Plane Tickets</button>
+          <button aria-expanded="false" aria-controls="sale4" type="button">🎉 Holiday Sale: Extra 10% Off All Trips!</button>
+        </div>
+
+        <div id="sale1" class="sale-details" role="region" aria-live="polite" tabindex="0">
+          <strong>20% Off Bus Tickets</strong><br />
+          Enjoy a limited-time 20% discount on all bus tickets across major routes. Travel comfortably and save more!
+        </div>
+        <div id="sale2" class="sale-details" role="region" aria-live="polite" tabindex="0">
+          <strong>15% Off Yacht Tours</strong><br />
+          Book your luxury yacht tour today and get 15% off. Explore breathtaking coastlines with premium service.
+        </div>
+        <div id="sale3" class="sale-details" role="region" aria-live="polite" tabindex="0">
+          <strong>Up to 30% Off Plane Tickets</strong><br />
+          Fly high for less! Save up to 30% on selected domestic and international flights. Hurry, limited seats available!
+        </div>
+        <div id="sale4" class="sale-details" role="region" aria-live="polite" tabindex="0">
+          <strong>Holiday Sale: Extra 10% Off All Trips!</strong><br />
+          Celebrate the season with an additional 10% discount on all transportation bookings made before December 31st. Don’t miss out on this festive offer!
+        </div>
+      </div>
+    </div>
+
+    <section id="about" tabindex="-1">
+      <h2>About Tick-Et Easy</h2>
+      <p>
+        Tick-Et Easy is your go-to partner for hassle-free online ticket booking. We provide a variety of travel options for everyone; whether you’re cruising on a yacht, catching a quick flight, or riding a comfortable bus. Our mission is simple: to make travel planning easy and enjoyable by connecting you with the best routes and great service every step of the way.
+      </p>
+    </section>
+  </section>
+
+  <!-- BOOKING PAGE -->
+  <section id="bookingSection" tabindex="-1" aria-live="polite" aria-label="Booking form">
+    <h2 id="bookingTitle">Book Your Ticket</h2>
+    <form id="bookingForm" novalidate>
+      <div>
+        <label for="fullName">Name (Last, First, Middle Initial)</label>
+        <input id="fullName" type="text" placeholder="e.g., Smith, John A." required autocomplete="name" />
+      </div>
+
+      <div class="row-two-columns">
+        <div>
+          <label for="from">Where From</label>
+          <input id="from" type="text" placeholder="Origin" required autocomplete="off" />
+        </div>
+        <div>
+          <label for="to">Where To</label>
+          <input id="to" type="text" placeholder="Destination" required autocomplete="off" />
+        </div>
+      </div>
+
+      <div>
+        <label for="travelDate">Date of Travel</label>
+        <input id="travelDate" type="date" required min="" />
+      </div>
+
+      <div>
+        <label for="promo">Choose a Promo</label>
+        <select id="promo" name="promo">
+          <option value="none">None</option>
+          <option value="holiday">Holiday Sale</option>
+          <option value="summer">Summer Promo</option>
+          <option value="weekend">Weekend Deal</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="classType">Class</label>
+        <select id="classType" name="classType" required>
+          <option value="" disabled selected>Select Class</option>
+          <option value="economy">Economy</option>
+          <option value="business">Business</option>
+          <option value="firstClass">First Class</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" name="paymentMethod" required>
+          <option value="" disabled selected>Select Payment Method</option>
+          <option value="gcash">GCash</option>
+          <option value="paypal">Paypal</option>
+          <option value="bankTransfer">Bank Transfer</option>
+          <option value="creditCard">Credit Card</option>
+        </select>
+      </div>
+
+      <!-- Payment details dynamically shown here -->
+      <div id="paymentDetails" style="display:none; margin-top: 20px;">
+
+        <!-- For GCash & Paypal -->
+        <div id="digitalWalletFields" style="display:none;">
+          <div>
+            <label for="walletAccountName">Account Name</label>
+            <input id="walletAccountName" type="text" placeholder="Account holder's name" autocomplete="off" />
+          </div>
+          <div>
+            <label for="walletAccountNumber">Account Number</label>
+            <input id="walletAccountNumber" type="text" placeholder="Account number" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- For Bank Transfer -->
+        <div id="bankTransferFields" style="display:none;">
+          <div>
+            <label for="bankAccountName">Bank Account Name</label>
+            <input id="bankAccountName" type="text" placeholder="Account holder's name" autocomplete="off" />
+          </div>
+          <div>
+            <label for="bankAccountNumber">Bank Account Number</label>
+            <input id="bankAccountNumber" type="text" placeholder="Account number" autocomplete="off" />
+          </div>
+          <div>
+            <label for="bankName">Bank Name</label>
+            <input id="bankName" type="text" placeholder="Bank name" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- For Credit Card -->
+        <div id="creditCardFields" style="display:none;">
+          <div>
+            <label for="cardHolderName">Cardholder Name</label>
+            <input id="cardHolderName" type="text" placeholder="Name on card" autocomplete="cc-name" />
+          </div>
+          <div>
+            <label for="cardNumber">Card Number</label>
+            <input id="cardNumber" type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" autocomplete="cc-number" />
+          </div>
+          <div class="row-two-columns">
+            <div>
+              <label for="expiryDate">Expiry Date</label>
+              <input id="expiryDate" type="month" placeholder="MM/YYYY" autocomplete="cc-exp" />
+            </div>
+            <div>
+              <label for="cvv">CVV</label>
+              <input id="cvv" type="password" placeholder="CVV" maxlength="4" autocomplete="cc-csc" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-button">Confirm Booking</button>
+      <button type="button" class="back-button" id="backToHome">Back to Home</button>
+    </form>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section id="contactSection" tabindex="-1" aria-live="polite" aria-label="Contact form">
+    <button class="close-btn" aria-label="Close Contact Form" id="closeContactForm">&times;</button>
+    <h2>Contact Us</h2>
+    <form id="contactForm" novalidate>
+      <label for="contactName">Your Name</label>
+      <input id="contactName" type="text" required placeholder="Your full name" autocomplete="name" />
+
+      <label for="contactEmail">Email Address</label>
+      <input id="contactEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+
+      <label for="contactMessage">Message</label>
+      <textarea id="contactMessage" rows="6" required placeholder="Write your message here"></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Tick-Et Easy. All rights reserved.
+</footer>
+
+<script>
+  // Show/hide sale details
+  document.querySelectorAll('.sales-buttons button').forEach(button => {
+    button.addEventListener('click', () => {
+      const controls = button.getAttribute('aria-controls');
+      const saleDetails = document.getElementById(controls);
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+      // Close all sale details first
+      document.querySelectorAll('.sale-details').forEach(detail => detail.style.display = 'none');
+      document.querySelectorAll('.sales-buttons button').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+
+      if (!isExpanded) {
+        saleDetails.style.display = 'block';
+        button.setAttribute('aria-expanded', 'true');
+        saleDetails.focus();
+      }
+    });
+  });
+
+  // Navigation: Show booking/contact or home
+  const homeLink = document.getElementById('homeLink');
+  const aboutLink = document.getElementById('aboutLink');
+  const contactLink = document.getElementById('contactLink');
+  const bookingSection = document.getElementById('bookingSection');
+  const homeSection = document.getElementById('homeSection');
+  const contactSection = document.getElementById('contactSection');
+  const backToHomeBtn = document.getElementById('backToHome');
+  const closeContactBtn = document.getElementById('closeContactForm');
+
+  function showHome() {
+    homeSection.style.display = 'block';
+    bookingSection.style.display = 'none';
+    contactSection.style.display = 'none';
+    window.location.hash = '#home';
+    homeSection.focus();
+  }
+  function showBooking(type) {
+    homeSection.style.display = 'none';
+    bookingSection.style.display = 'block';
+    contactSection.style.display = 'none';
+    document.getElementById('bookingTitle').textContent = `Book Your ${type} Ticket`;
+    // Reset form and payment details
+    document.getElementById('bookingForm').reset();
+    hideAllPaymentDetails();
+    window.location.hash = '#booking';
+    bookingSection.focus();
+  }
+  function showContact() {
+    homeSection.style.display = 'none';
+    bookingSection.style.display = 'none';
+    contactSection.style.display = 'block';
+    window.location.hash = '#contact';
+    contactSection.focus();
+  }
+
+  homeLink.addEventListener('click', e => {
+    e.preventDefault();
+    showHome();
+  });
+  aboutLink.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('about').focus();
+  });
+  contactLink.addEventListener('click', e => {
+    e.preventDefault();
+    showContact();
+  });
+  backToHomeBtn.addEventListener('click', showHome);
+  closeContactBtn.addEventListener('click', showHome);
+
+  // Transport buttons to open booking
+  document.querySelectorAll('.transport-buttons button').forEach(button => {
+    button.addEventListener('click', () => {
+      const type = button.getAttribute('data-type');
+      showBooking(type);
+    });
+  });
+
+  // Booking form date min attribute set to today
+  const travelDateInput = document.getElementById('travelDate');
+  const today = new Date().toISOString().split('T')[0];
+  travelDateInput.setAttribute('min', today);
+
+  // PAYMENT METHOD LOGIC
+  const paymentMethodSelect = document.getElementById('paymentMethod');
+  const paymentDetailsContainer = document.getElementById('paymentDetails');
+  const digitalWalletFields = document.getElementById('digitalWalletFields');
+  const bankTransferFields = document.getElementById('bankTransferFields');
+  const creditCardFields = document.getElementById('creditCardFields');
+
+  function hideAllPaymentDetails() {
+    paymentDetailsContainer.style.display = 'none';
+    digitalWalletFields.style.display = 'none';
+    bankTransferFields.style.display = 'none';
+    creditCardFields.style.display = 'none';
+  }
+
+  paymentMethodSelect.addEventListener('change', () => {
+    const val = paymentMethodSelect.value;
+    hideAllPaymentDetails();
+
+    if (val === 'gcash' || val === 'paypal') {
+      digitalWalletFields.style.display = 'block';
+      paymentDetailsContainer.style.display = 'block';
+    } else if (val === 'bankTransfer') {
+      bankTransferFields.style.display = 'block';
+      paymentDetailsContainer.style.display = 'block';
+    } else if (val === 'creditCard') {
+      creditCardFields.style.display = 'block';
+      paymentDetailsContainer.style.display = 'block';
+    }
+  });
+
+  // Basic form submission handler (replace with real backend later)
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+
+    // You can add more validation here if needed
+    alert('Booking confirmed! Thank you for choosing Tick-Et Easy.');
+
+    // Reset form and go back to home
+    e.target.reset();
+    hideAllPaymentDetails();
+    showHome();
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Thank you for contacting us! We will get back to you soon.');
+    e.target.reset();
+    showHome();
+  });
+
+  // Show home on page load
+  showHome();
+</script>
+
+</body>
+</html>
